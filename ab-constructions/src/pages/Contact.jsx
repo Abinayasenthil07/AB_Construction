@@ -10,6 +10,7 @@ import {
   Phone,
 } from 'lucide-react'
 import { submitContact } from '../services/api'
+import OfficeMap from '../components/OfficeMap'
 import './Contact.css'
 
 const heroImage =
@@ -24,7 +25,7 @@ const faqs = [
   {
     question: 'How can I discuss my construction project?',
     answer:
-      'Use the contact form on this page, email us at dhasadce45@gmail.com, or call +91 72001 85041 / +91 94454 50913.',
+      'Use the contact form on this page, email us at dhasadce45@gmail.com, or call +91 72001 85041 / +91 80151 56813.',
   },
   {
     question: 'Can I request a project quotation?',
@@ -171,7 +172,7 @@ function Contact() {
                 <p>
                   <span>Phone</span>
                   <a href="tel:+917200185041">+91 72001 85041</a>
-                  <a href="tel:+919445450913">+91 94454 50913 (Alt)</a>
+                  <a href="tel:+918015156813">+91 80151 56813 (Alt)</a>
                 </p>
               </div>
               <div>
@@ -185,7 +186,7 @@ function Contact() {
                 <MapPin />
                 <p>
                   <span>Address</span>
-                  No 11, Kattapomman Street, Aadhi Nagar, East Tambaram - 600059
+                  11, Kattabomman Street, Bethelpuram, East Tambaram, Tambaram, Tamil Nadu – 600059, India.
                 </p>
               </div>
             </div>
@@ -242,21 +243,20 @@ function Contact() {
             <h2>FIND AB CONSTRUCTIONS</h2>
           </motion.div>
           <div className="location-map">
-            <iframe
-              title="AB Constructions Office Location"
-              src="https://www.google.com/maps?q=No+11+Kattapomman+Street+Aadhi+Nagar+East+Tambaram+600059&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <OfficeMap />
             <div className="location-map__bar">
-              <p>No 11, Kattapomman Street, Aadhi Nagar, East Tambaram - 600059</p>
+              <div>
+                <strong>AB Construction</strong>
+                <p>
+                  11, Kattabomman Street, Bethelpuram, East Tambaram, Tambaram, Tamil Nadu – 600059, India.
+                </p>
+              </div>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=No+11+Kattapomman+Street+Aadhi+Nagar+East+Tambaram+600059"
+                href="https://www.google.com/maps/dir/?api=1&destination=12.9206287,80.130999"
                 target="_blank"
                 rel="noreferrer"
               >
-                Open in Google Maps <ArrowRight size={16} />
+                Get Directions <ArrowRight size={16} />
               </a>
             </div>
           </div>

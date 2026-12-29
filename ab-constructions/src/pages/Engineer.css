@@ -106,18 +106,6 @@
   filter: grayscale(20%);
 }
 
-.engineer-profile__accent {
-  position: absolute;
-  z-index: 2;
-  right: -18px;
-  bottom: 42px;
-  width: 100px;
-  height: 100px;
-  border: 14px solid #F5B82E;
-  border-left: 0;
-  border-bottom: 0;
-}
-
 .engineer-profile__placeholder {
   position: absolute;
   right: 1.25rem;

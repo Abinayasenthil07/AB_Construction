@@ -36,23 +36,3 @@ export function submitQuote(payload) {
     body: JSON.stringify(payload),
   })
 }
-
-export function adminLogin(payload) {
-  return request('/admin/auth/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-}
-
-export function adminLogout() {
-  return request('/admin/auth/logout', { method: 'POST' })
-}
-
-export function adminMe() {
-  return request('/admin/auth/me')
-}
-
-export function adminRequest(path, options = {}) {
-  return request(`/admin${path}`, options)
-}

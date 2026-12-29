@@ -9,9 +9,6 @@ import Services from './pages/Services'
 import Projects from './pages/Projects'
 import Contact from './pages/Contact'
 import Quote from './pages/Quote'
-import AdminLogin from './pages/admin/AdminLogin'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import ProtectedAdminRoute from './pages/admin/ProtectedAdminRoute'
 import PagePlaceholder from './pages/PagePlaceholder'
 
 const pages = []
@@ -20,16 +17,10 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Routes>
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin" element={<ProtectedAdminRoute><AdminDashboard page="overview" /></ProtectedAdminRoute>} />
-        <Route path="/admin/contacts" element={<ProtectedAdminRoute><AdminDashboard page="contacts" /></ProtectedAdminRoute>} />
-        <Route path="/admin/quotes" element={<ProtectedAdminRoute><AdminDashboard page="quotes" /></ProtectedAdminRoute>} />
-        <Route path="*" element={
-          <div className="app-shell">
-            <Navbar />
-            <div className="main-content">
-              <Routes>
+      <div className="app-shell">
+        <Navbar />
+        <div className="main-content">
+          <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<About />} />
             <Route path="/engineer" element={<Engineer />} />
@@ -45,12 +36,10 @@ function App() {
               />
             ))}
             <Route path="*" element={<PagePlaceholder title="Page Not Found" />} />
-              </Routes>
-            </div>
-            <Footer />
-          </div>
-        } />
-      </Routes>
+          </Routes>
+        </div>
+        <Footer />
+      </div>
     </BrowserRouter>
   )
 }

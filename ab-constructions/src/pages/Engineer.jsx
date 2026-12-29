@@ -12,7 +12,7 @@ import './Engineer.css'
 const heroImage =
   'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2000&q=88'
 
-const portraitImage = '/engineer.webp'
+const portraitImage = '/engineer.jpg'
 
 const expertise = [
   {
@@ -112,7 +112,6 @@ function Engineer() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="engineer-profile__accent" />
             <img src={portraitImage} alt="Dhasarathan - Civil Engineer" />
           </motion.div>
 
