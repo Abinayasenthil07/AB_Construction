@@ -12,8 +12,7 @@ import './Engineer.css'
 const heroImage =
   'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2000&q=88'
 
-const portraitImage =
-  'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=1100&q=88'
+const portraitImage = '/engineer.webp'
 
 const expertise = [
   {
@@ -108,14 +107,13 @@ function Engineer() {
         <div className="site-container engineer-profile__grid">
           <motion.div
             className="engineer-profile__portrait"
-            initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
-            whileInView={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="engineer-profile__accent" />
-            <img src={portraitImage} alt="Engineer portrait placeholder" loading="lazy" />
-            <span className="engineer-profile__placeholder">Portrait Placeholder</span>
+            <img src={portraitImage} alt="Dhasarathan - Civil Engineer" />
           </motion.div>
 
           <motion.div className="engineer-profile__content" {...reveal}>

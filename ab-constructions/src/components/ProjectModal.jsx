@@ -43,7 +43,7 @@ function ProjectModal({ project, onClose }) {
             </button>
             <div className="project-modal__image">
               <img src={project.image} alt={project.name} />
-              <span>Representative imagery</span>
+              <span>{project.badge || 'Representative imagery'}</span>
             </div>
             <div className="project-modal__content">
               <p className="projects-eyebrow">{project.category}</p>

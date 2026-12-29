@@ -6,7 +6,8 @@ import { projects } from '../data/projects'
 import ProjectModal from '../components/ProjectModal'
 import './Projects.css'
 
-const categories = ['All Projects', 'Residential', 'Commercial', 'Renovation', 'Infrastructure']
+const categories = ['All Projects', 'Institutional', 'Residential', 'Commercial', 'Renovation', 'Infrastructure']
+const featuredProject = projects.find((project) => project.id === 'commercial-construction') || projects[2]
 
 const heroImage =
   'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=88'
@@ -130,18 +131,18 @@ function Projects() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9 }}
         >
-          <img src={projects[1].image} alt="Commercial construction architecture" loading="lazy" />
+          <img src={featuredProject.image} alt="Commercial construction architecture" loading="lazy" />
         </motion.div>
         <div className="featured-project__overlay" />
         <motion.div className="site-container featured-project__content" {...reveal}>
           <p className="projects-eyebrow">Featured Category</p>
-          <h2>{projects[1].name}</h2>
+          <h2>{featuredProject.name}</h2>
           <p>
             Functional commercial spaces planned with disciplined structural engineering, utility
             coordination, and reliable site execution. Representative imagery is used to illustrate
             this construction category.
           </p>
-          <button type="button" onClick={() => setSelectedProject(projects[1])}>
+          <button type="button" onClick={() => setSelectedProject(featuredProject)}>
             EXPLORE CATEGORY <ArrowRight size={18} />
           </button>
         </motion.div>

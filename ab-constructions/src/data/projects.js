@@ -1,5 +1,18 @@
 export const projects = [
   {
+    id: 'csi-st-johns-church-new-perungalathur',
+    name: "CSI St. John's Church",
+    category: 'Institutional',
+    badge: 'Project Work',
+    focus: 'New Perungalathur',
+    scope: 'Institutional Construction, Facade Cladding & Courtyard Works',
+    summary: 'New Perungalathur',
+    description:
+      "Construction of CSI St. John's Church at New Perungalathur featuring a three-spire elevation, stone-clad facade, arched stained-glass window openings, and paved perimeter courtyard.",
+    image: '/projects/csi-st-johns-church.jpg',
+    gallery: ['/projects/csi-st-johns-church.jpg'],
+  },
+  {
     id: 'residential-construction',
     name: 'Residential Construction',
     category: 'Residential',
@@ -62,6 +75,19 @@ export const projects = [
       'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88',
       'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=88',
     ],
+  },
+  {
+    id: 'universal-ecumenical-church-ymca',
+    name: 'The Universal Ecumenical Church of YMCA',
+    category: 'Institutional',
+    badge: 'Project Work',
+    focus: 'OMR, Kottivakkam – Chennai',
+    scope: 'Institutional Construction, Classical Facade & Spire Works',
+    summary: 'OMR, Kottivakkam–Thiruvanmiyur–Perungudi, Chennai',
+    description:
+      'Construction of The Universal Ecumenical Church of YMCA along the OMR / Kottivakkam–Thiruvanmiyur–Perungudi stretch in Chennai, featuring a pedimented portico with fluted columns, central clock tower and spire, arched stained-glass windows, and compound boundary works.',
+    image: '/projects/universal-ecumenical-church-ymca.jpg',
+    gallery: ['/projects/universal-ecumenical-church-ymca.jpg'],
   },
   {
     id: 'renovation-remodeling',
