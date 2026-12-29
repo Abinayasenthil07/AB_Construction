@@ -6,9 +6,6 @@ const port = process.env.PORT || 5000
 
 async function startServer() {
   try {
-    if (!process.env.JWT_SECRET || process.env.JWT_SECRET.includes('replace-with')) {
-      throw new Error('Set a strong JWT_SECRET in backend/.env before starting.')
-    }
     await connectDatabase()
     app.listen(port, () => {
       console.log(`Backend server running on http://localhost:${port}`)

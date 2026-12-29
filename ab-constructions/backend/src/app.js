@@ -5,8 +5,6 @@ import cookieParser from 'cookie-parser'
 import { rateLimit } from 'express-rate-limit'
 import contactRoutes from './routes/contactRoutes.js'
 import quoteRoutes from './routes/quoteRoutes.js'
-import authRoutes from './routes/authRoutes.js'
-import adminRoutes from './routes/adminRoutes.js'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js'
 
 const app = express()
@@ -36,8 +34,6 @@ app.get('/api/health', (req, res) => {
 })
 app.use('/api/contact', contactRoutes)
 app.use('/api/quote', quoteRoutes)
-app.use('/api/admin/auth', authRoutes)
-app.use('/api/admin', adminRoutes)
 
 app.use(notFoundHandler)
 app.use(errorHandler)
