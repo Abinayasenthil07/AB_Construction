@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Camera, BriefcaseBusiness } from 'lucide-react'
 
 const navigation = [
   ['Home', '/'],
@@ -57,14 +56,6 @@ function Footer() {
             <p className="mt-1 text-xs leading-5 text-[#E5E5E5]/60">
               No 11, Kattapomman Street, Aadhi Nagar, East Tambaram - 600059
             </p>
-          </div>
-          <div className="mt-5 flex gap-3">
-            <a href="#social" aria-label="Instagram" className="grid h-10 w-10 place-items-center border border-white/20 text-white transition-colors hover:border-[#F5B82E] hover:text-[#F5B82E]">
-              <Camera size={18} />
-            </a>
-            <a href="#social" aria-label="LinkedIn" className="grid h-10 w-10 place-items-center border border-white/20 text-white transition-colors hover:border-[#F5B82E] hover:text-[#F5B82E]">
-              <BriefcaseBusiness size={18} />
-            </a>
           </div>
         </div>
       </div>
