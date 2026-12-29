@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   Award,
+  ClipboardCheck,
+  Compass,
   Hammer,
   Lightbulb,
   ShieldCheck,
@@ -30,10 +32,34 @@ const values = [
 ]
 
 const highlights = [
-  'Engineering-focused approach.',
-  'Quality-conscious execution.',
-  'Professional project planning.',
-  'Customer-oriented service.',
+  {
+    category: 'ENGINEERING',
+    title: 'Engineering-focused approach.',
+    description:
+      'Every structural decision is grounded in sound technical analysis and practical engineering judgment.',
+    icon: Compass,
+  },
+  {
+    category: 'QUALITY',
+    title: 'Quality-conscious execution.',
+    description:
+      'Disciplined site supervision, verified materials, and attention to workmanship at every stage.',
+    icon: ShieldCheck,
+  },
+  {
+    category: 'PLANNING',
+    title: 'Professional project planning.',
+    description:
+      'Structured schedules, clear coordination, and proactive milestone tracking from start to handover.',
+    icon: ClipboardCheck,
+  },
+  {
+    category: 'CLIENT COMMITMENT',
+    title: 'Customer-oriented service.',
+    description:
+      'Transparent communication and dependable accountability tailored to your project goals.',
+    icon: Handshake,
+  },
 ]
 
 function About() {
@@ -87,20 +113,23 @@ function About() {
         </div>
       </section>
 
-      <section className="about-intro about-section">
+      <section className="about-intro">
         <div className="site-container about-intro__grid">
           <motion.div
             className="about-intro__image-wrap"
-            initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
-            whileInView={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="about-intro__accent" />
-            <img
-              src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=88"
-              alt="Modern architectural building"
-              loading="lazy"
+            <span className="about-intro__accent" aria-hidden="true" />
+            <motion.img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=88"
+              alt="Completed modern architectural building"
+              initial={{ scale: 1.06 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             />
           </motion.div>
           <motion.div className="about-intro__copy" {...reveal}>
@@ -189,32 +218,6 @@ function About() {
         </div>
       </section>
 
-      <section className="engineering-excellence">
-        <motion.div
-          className="engineering-excellence__image"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9 }}
-        >
-          <img
-            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=88"
-            alt="Construction structure and workers"
-            loading="lazy"
-          />
-        </motion.div>
-        <div className="engineering-excellence__overlay" />
-        <motion.div className="site-container engineering-excellence__content" {...reveal}>
-          <p className="about-eyebrow">Engineering Excellence</p>
-          <h2>ENGINEERING EVERY DETAIL WITH PRECISION.</h2>
-          <p>
-            Every construction project requires thoughtful planning, technical knowledge and attention
-            to detail. Our approach focuses on combining engineering principles with practical
-            construction solutions.
-          </p>
-        </motion.div>
-      </section>
-
       <section className="why-choose about-section">
         <div className="site-container">
           <motion.div className="why-choose__heading" {...reveal}>
@@ -222,19 +225,29 @@ function About() {
             <h2>WHY CHOOSE AB CONSTRUCTIONS?</h2>
           </motion.div>
           <div className="why-choose__grid">
-            {highlights.map((highlight, index) => (
-              <motion.div
-                className="why-item"
-                key={highlight}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: index * 0.08 }}
-              >
-                <span>0{index + 1}</span>
-                <h3>{highlight}</h3>
-              </motion.div>
-            ))}
+            {highlights.map((highlight, index) => {
+              const Icon = highlight.icon
+              return (
+                <motion.article
+                  className="why-item"
+                  key={highlight.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="why-item__top">
+                    <span className="why-item__icon" aria-hidden="true">
+                      <Icon size={20} strokeWidth={1.6} />
+                    </span>
+                    <span className="why-item__category">{highlight.category}</span>
+                  </div>
+                  <h3>{highlight.title}</h3>
+                  <p className="why-item__description">{highlight.description}</p>
+                </motion.article>
+              )
+            })}
           </div>
         </div>
       </section>

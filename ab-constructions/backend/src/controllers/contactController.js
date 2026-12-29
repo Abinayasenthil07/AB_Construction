@@ -1,4 +1,5 @@
 import Contact from '../models/Contact.js'
+import { notifyEnquiry } from '../services/notificationService.js'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const phonePattern = /^\+?[0-9\s()-]{7,20}$/
@@ -26,6 +27,10 @@ export async function createContact(req, res, next) {
       phone: phone.trim(),
       subject: subject.trim(),
       message: message.trim(),
+    })
+
+    await notifyEnquiry({ type: 'contact', record: contact }).catch((err) => {
+      console.error('Contact notification dispatch error:', err instanceof Error ? err.message : 'Unknown error')
     })
 
     return res.status(201).json({

@@ -8,6 +8,7 @@ import {
   quotes,
   updateQuote,
   deleteQuote,
+  retryNotification,
 } from '../controllers/adminController.js'
 
 const router = Router()
@@ -19,5 +20,6 @@ router.delete('/contacts/:id', deleteContact)
 router.get('/quotes', quotes)
 router.patch('/quotes/:id', updateQuote)
 router.delete('/quotes/:id', deleteQuote)
+router.post('/:type/:id/notify', retryNotification)
 
 export default router

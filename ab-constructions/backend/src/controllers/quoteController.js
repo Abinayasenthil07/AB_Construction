@@ -1,4 +1,5 @@
 import Quote from '../models/Quote.js'
+import { notifyEnquiry } from '../services/notificationService.js'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const phonePattern = /^\+?[0-9\s()-]{7,20}$/
@@ -77,6 +78,10 @@ export async function createQuote(req, res, next) {
       expectedStartDate: resolvedStartDate ? new Date(resolvedStartDate) : undefined,
       projectDescription: projectDescription.trim(),
       additionalRequirements: additionalRequirements?.trim() || '',
+    })
+
+    await notifyEnquiry({ type: 'quote', record: quote }).catch((err) => {
+      console.error('Quote notification dispatch error:', err instanceof Error ? err.message : 'Unknown error')
     })
 
     return res.status(201).json({

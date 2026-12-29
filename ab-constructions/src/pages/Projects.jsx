@@ -6,7 +6,7 @@ import { projects } from '../data/projects'
 import ProjectModal from '../components/ProjectModal'
 import './Projects.css'
 
-const categories = ['All Projects', 'Residential', 'Commercial', 'Structural', 'Renovation']
+const categories = ['All Projects', 'Residential', 'Commercial', 'Renovation', 'Infrastructure']
 
 const heroImage =
   'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=88'
@@ -43,7 +43,7 @@ function Projects() {
         <div className="projects-hero__overlay" />
         <div className="site-container projects-hero__content">
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-            OUR PROJECT PORTFOLIO
+            OUR PROJECTS
           </motion.p>
           <motion.h1
             id="projects-title"
@@ -59,7 +59,7 @@ function Projects() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.65, duration: 0.7 }}
           >
-            Explore the ideas, engineering and craftsmanship behind our construction portfolio.
+            Explore the ideas, engineering and craftsmanship behind our construction work.
           </motion.p>
           <motion.nav className="projects-breadcrumb" aria-label="Breadcrumb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
             <Link to="/">Home</Link><span>/</span><span>Our Projects</span>
@@ -70,9 +70,13 @@ function Projects() {
       <section className="project-gallery-section">
         <div className="site-container">
           <motion.div className="project-gallery-heading" {...reveal}>
-            <p className="projects-eyebrow">Selected Work</p>
-            <h2>PORTFOLIO EXHIBITION</h2>
-            <p>Demonstration project entries — verified AB CONSTRUCTIONS project information has not been supplied.</p>
+            <p className="projects-eyebrow">Project Categories</p>
+            <h2>CONSTRUCTION PROJECTS</h2>
+            <p>
+              Explore our core construction categories. Representative architectural and site
+              photographs are shown for category illustration; verified project documentation is
+              shared during client consultations.
+            </p>
           </motion.div>
 
           <div className="project-filters" role="group" aria-label="Filter projects">
@@ -101,14 +105,14 @@ function Projects() {
                   transition={{ duration: 0.45 }}
                 >
                   <button type="button" onClick={() => setSelectedProject(project)} aria-label={`View ${project.name}`}>
-                    <img src={project.image} alt={`${project.name} demonstration`} loading="lazy" />
+                    <img src={project.image} alt={project.name} loading="lazy" />
                     <div className="project-tile__overlay" />
                     <div className="project-tile__number">0{projects.indexOf(project) + 1}</div>
                     <Expand className="project-tile__expand" size={22} />
                     <div className="project-tile__copy">
-                      <p>{project.category} / Sample</p>
+                      <p>{project.category}</p>
                       <h3>{project.name}</h3>
-                      <span>{project.location}</span>
+                      <span>{project.focus}</span>
                     </div>
                   </button>
                 </motion.article>
@@ -126,18 +130,19 @@ function Projects() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9 }}
         >
-          <img src={projects[1].image} alt="Commercial architecture demonstration" loading="lazy" />
+          <img src={projects[1].image} alt="Commercial construction architecture" loading="lazy" />
         </motion.div>
         <div className="featured-project__overlay" />
         <motion.div className="site-container featured-project__content" {...reveal}>
-          <p className="projects-eyebrow">Featured Demonstration</p>
+          <p className="projects-eyebrow">Featured Category</p>
           <h2>{projects[1].name}</h2>
           <p>
-            A full-width portfolio presentation using demonstration architectural imagery.
-            Actual project details and status remain to be supplied.
+            Functional commercial spaces planned with disciplined structural engineering, utility
+            coordination, and reliable site execution. Representative imagery is used to illustrate
+            this construction category.
           </p>
           <button type="button" onClick={() => setSelectedProject(projects[1])}>
-            EXPLORE PROJECT <ArrowRight size={18} />
+            EXPLORE CATEGORY <ArrowRight size={18} />
           </button>
         </motion.div>
       </section>

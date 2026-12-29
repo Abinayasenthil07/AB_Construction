@@ -124,7 +124,7 @@ function Engineer() {
             <dl className="engineer-details">
               <div>
                 <dt>Name</dt>
-                <dd>[ENGINEER NAME]</dd>
+                <dd>Dhasarathan</dd>
               </div>
               <div>
                 <dt>Designation</dt>
@@ -132,15 +132,15 @@ function Engineer() {
               </div>
               <div>
                 <dt>Qualification</dt>
-                <dd>[EDUCATIONAL QUALIFICATION]</dd>
+                <dd>Diploma in Civil Engineering</dd>
               </div>
               <div>
                 <dt>Experience</dt>
-                <dd>[YEARS OF EXPERIENCE]</dd>
+                <dd>11 Years</dd>
               </div>
               <div>
                 <dt>Specialization</dt>
-                <dd>[AREA OF EXPERTISE]</dd>
+                <dd>All-Round Civil &amp; Construction Works</dd>
               </div>
             </dl>
             <p className="engineer-profile__intro">

@@ -133,9 +133,15 @@ function HomePage() {
         </motion.a>
       </section>
 
-      <section id="introduction" className="introduction section-pad">
+      <section id="introduction" className="introduction">
         <div className="site-container introduction__grid">
-          <motion.div className="introduction__copy" {...reveal}>
+          <motion.div
+            className="introduction__copy"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
             <p className="section-eyebrow">AB CONSTRUCTIONS</p>
             <h2>BUILDING WITH PURPOSE. ENGINEERING WITH PRECISION.</h2>
             <p className="introduction__text">
@@ -148,15 +154,21 @@ function HomePage() {
           </motion.div>
           <motion.div
             className="introduction__image"
-            initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
-            whileInView={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <img
-              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85"
-              alt="Modern architectural interior"
-            />
+            <div className="introduction__image-frame">
+              <motion.img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=88"
+                alt="Completed modern residential architecture"
+                initial={{ scale: 1.07 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
           </motion.div>
         </div>
       </section>

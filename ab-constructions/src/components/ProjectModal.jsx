@@ -42,20 +42,20 @@ function ProjectModal({ project, onClose }) {
               <X size={24} />
             </button>
             <div className="project-modal__image">
-              <img src={project.image} alt={`${project.name} demonstration`} />
-              <span>Demonstration content</span>
+              <img src={project.image} alt={project.name} />
+              <span>Representative imagery</span>
             </div>
             <div className="project-modal__content">
               <p className="projects-eyebrow">{project.category}</p>
               <h2 id="project-modal-title">{project.name}</h2>
               <dl>
-                <div><dt>Location</dt><dd>{project.location}</dd></div>
-                <div><dt>Status</dt><dd>{project.status}</dd></div>
+                <div><dt>Focus</dt><dd>{project.focus}</dd></div>
+                <div><dt>Scope</dt><dd>{project.scope}</dd></div>
               </dl>
               <p>{project.description}</p>
               <div className="project-modal__gallery">
                 {project.gallery.map((image, index) => (
-                  <img key={image} src={image} alt={`${project.name} demonstration ${index + 1}`} loading="lazy" />
+                  <img key={image} src={image} alt={`${project.name} reference ${index + 1}`} loading="lazy" />
                 ))}
               </div>
             </div>

@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Building2,
   ChevronDown,
-  Clock3,
   Mail,
   MapPin,
   Phone,
@@ -25,7 +24,7 @@ const faqs = [
   {
     question: 'How can I discuss my construction project?',
     answer:
-      'Use the contact form on this page or, once supplied by the company, the listed phone, email or address details.',
+      'Use the contact form on this page, email us at dhasadce45@gmail.com, or call +91 72001 85041 / +91 94454 50913.',
   },
   {
     question: 'Can I request a project quotation?',
@@ -35,7 +34,7 @@ const faqs = [
   {
     question: 'How can I contact your engineering team?',
     answer:
-      'You can use the contact form and describe the engineering support you require. Direct engineering contact details should be added when provided.',
+      'You can reach our engineering team using the contact form, by calling +91 72001 85041, or by visiting our East Tambaram office.',
   },
 ]
 
@@ -167,10 +166,28 @@ function Contact() {
             <h2>CONTACT AB CONSTRUCTIONS</h2>
             <div className="contact-details__items">
               <div><Building2 /><p><span>Company Name</span>AB CONSTRUCTIONS</p></div>
-              <div><Phone /><p><span>Phone</span>[COMPANY PHONE NUMBER]</p></div>
-              <div><Mail /><p><span>Email</span>[COMPANY EMAIL]</p></div>
-              <div><MapPin /><p><span>Address</span>[COMPANY ADDRESS]</p></div>
-              <div><Clock3 /><p><span>Working Hours</span>[WORKING HOURS]</p></div>
+              <div>
+                <Phone />
+                <p>
+                  <span>Phone</span>
+                  <a href="tel:+917200185041">+91 72001 85041</a>
+                  <a href="tel:+919445450913">+91 94454 50913 (Alt)</a>
+                </p>
+              </div>
+              <div>
+                <Mail />
+                <p>
+                  <span>Email</span>
+                  <a href="mailto:dhasadce45@gmail.com">dhasadce45@gmail.com</a>
+                </p>
+              </div>
+              <div>
+                <MapPin />
+                <p>
+                  <span>Address</span>
+                  No 11, Kattapomman Street, Aadhi Nagar, East Tambaram - 600059
+                </p>
+              </div>
             </div>
           </motion.aside>
 
@@ -224,9 +241,24 @@ function Contact() {
             <p className="contact-eyebrow">Location</p>
             <h2>FIND AB CONSTRUCTIONS</h2>
           </motion.div>
-          <div className="location-placeholder">
-            <MapPin size={42} strokeWidth={1.2} />
-            <p>Map location will be shown after a company address is provided.</p>
+          <div className="location-map">
+            <iframe
+              title="AB Constructions Office Location"
+              src="https://www.google.com/maps?q=No+11+Kattapomman+Street+Aadhi+Nagar+East+Tambaram+600059&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <div className="location-map__bar">
+              <p>No 11, Kattapomman Street, Aadhi Nagar, East Tambaram - 600059</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=No+11+Kattapomman+Street+Aadhi+Nagar+East+Tambaram+600059"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open in Google Maps <ArrowRight size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </section>

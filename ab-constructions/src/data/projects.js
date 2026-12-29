@@ -1,12 +1,13 @@
 export const projects = [
   {
-    id: 'sample-residential-01',
-    name: 'Demonstration Residence',
+    id: 'residential-construction',
+    name: 'Residential Construction',
     category: 'Residential',
-    location: 'Location to be provided',
-    status: 'Sample / Information pending',
+    focus: 'Multi-Unit & Custom Homes',
+    scope: 'Foundations, Framing & Complete Turnkey Builds',
+    summary: 'Category overview — representative architectural imagery',
     description:
-      'Demonstration architectural content for an upcoming residential portfolio entry. This is not presented as a completed AB CONSTRUCTIONS project.',
+      'Comprehensive residential construction tailored for durability, functional living layouts, and dependable structural quality. Every stage from excavation and foundation work to masonry and final finishes is planned around clear engineering standards. Representative imagery illustrates this construction category; specific AB CONSTRUCTIONS project records are shared during client consultations.',
     image:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=88',
     gallery: [
@@ -15,13 +16,14 @@ export const projects = [
     ],
   },
   {
-    id: 'sample-commercial-01',
-    name: 'Demonstration Workplace',
+    id: 'commercial-construction',
+    name: 'Commercial Construction',
     category: 'Commercial',
-    location: 'Location to be provided',
-    status: 'Sample / Information pending',
+    focus: 'Offices, Retail & Workspaces',
+    scope: 'Structural Framing, Utilities & Commercial Fit-Outs',
+    summary: 'Category overview — representative architectural imagery',
     description:
-      'Demonstration architectural content for an upcoming commercial portfolio entry. Actual project details have not been supplied.',
+      'Purpose-built commercial facilities engineered for efficient workflows, safety, and long-term operational reliability. Our approach coordinates structural framing, service routing, and site scheduling to support practical business environments. Representative imagery illustrates this construction category rather than a completed AB CONSTRUCTIONS project.',
     image:
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=88',
     gallery: [
@@ -30,63 +32,67 @@ export const projects = [
     ],
   },
   {
-    id: 'sample-structural-01',
-    name: 'Demonstration Structure',
-    category: 'Structural',
-    location: 'Location to be provided',
-    status: 'Sample / Information pending',
-    description:
-      'Demonstration structural and construction imagery for portfolio layout purposes. This entry is not a verified AB CONSTRUCTIONS project.',
-    image:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=88',
-    gallery: [
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=88',
-      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=88',
-    ],
-  },
-  {
-    id: 'sample-renovation-01',
-    name: 'Demonstration Interior',
-    category: 'Renovation',
-    location: 'Location to be provided',
-    status: 'Sample / Information pending',
-    description:
-      'Demonstration renovation content for portfolio layout purposes. Actual scope and project status have not been supplied.',
-    image:
-      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=88',
-    gallery: [
-      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=88',
-      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88',
-    ],
-  },
-  {
-    id: 'sample-commercial-02',
-    name: 'Demonstration Urban Office',
-    category: 'Commercial',
-    location: 'Location to be provided',
-    status: 'Sample / Information pending',
-    description:
-      'Demonstration commercial architecture for upcoming portfolio content. This entry should be replaced with verified company information.',
-    image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=88',
-    gallery: [
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=88',
-      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88',
-    ],
-  },
-  {
-    id: 'sample-residential-02',
-    name: 'Demonstration Courtyard',
+    id: 'individual-houses',
+    name: 'Individual Houses',
     category: 'Residential',
-    location: 'Location to be provided',
-    status: 'Sample / Information pending',
+    focus: 'Independent Plots & Villas',
+    scope: 'Site Planning, Civil Works & Architectural Finishes',
+    summary: 'Category overview — representative architectural imagery',
     description:
-      'Demonstration residential architecture for portfolio layout purposes. Actual project information is pending.',
+      'Dedicated construction of independent homes designed around individual plot dimensions, natural lighting, and family requirements. We focus on solid structural execution, weatherproofing, and practical space utilization throughout the build. Representative imagery illustrates this construction category; site-specific documentation is provided upon inquiry.',
     image:
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=88',
     gallery: [
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=88',
       'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=88',
+    ],
+  },
+  {
+    id: 'interior-exterior-works',
+    name: 'Interior & Exterior Works',
+    category: 'Renovation',
+    focus: 'Finishing, Facades & Surfaces',
+    scope: 'Flooring, Plastering, Facade Cladding & Painting',
+    summary: 'Category overview — representative architectural imagery',
+    description:
+      'Complete interior and exterior finishing works including flooring, false ceilings, plastering, painting, and protective facade treatments. Careful surface preparation and alignment ensure durable, cohesive finishes suited to daily wear and local climate conditions. Representative imagery illustrates this service category rather than a completed AB CONSTRUCTIONS project.',
+    image:
+      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88',
+    gallery: [
+      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88',
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=88',
+    ],
+  },
+  {
+    id: 'renovation-remodeling',
+    name: 'Renovation & Remodeling',
+    category: 'Renovation',
+    focus: 'Upgrades & Structural Restoration',
+    scope: 'Layout Reconfiguration, Retrofitting & Modernization',
+    summary: 'Category overview — representative architectural imagery',
+    description:
+      'Thoughtful renovation and remodeling solutions that modernize aging residential or commercial spaces while respecting the existing structure. Work covers layout adjustments, structural strengthening, utility upgrades, and surface renewal with phased site coordination. Representative imagery illustrates this construction category rather than a completed AB CONSTRUCTIONS project.',
+    image:
+      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=88',
+    gallery: [
+      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=88',
+      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=88',
+    ],
+  },
+  {
+    id: 'infrastructure-projects',
+    name: 'Infrastructure Projects',
+    category: 'Infrastructure',
+    focus: 'Civil & Structural Works',
+    scope: 'Site Development, Earthworks & Structural Foundations',
+    summary: 'Category overview — representative construction imagery',
+    description:
+      'Civil and structural infrastructure execution covering site preparation, drainage, retaining walls, and heavy-duty concrete frameworks. Engineering discipline and systematic site supervision guide every phase for lasting structural performance. Representative imagery illustrates this construction category; detailed project capabilities are discussed upon request.',
+    image:
+      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=88',
+    gallery: [
+      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=88',
+      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=88',
     ],
   },
 ]

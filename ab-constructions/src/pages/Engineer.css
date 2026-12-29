@@ -46,10 +46,10 @@
   margin-top: 1.2rem;
   color: #fff;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(4rem, 8vw, 8.5rem);
+  font-size: clamp(3.2rem, 6vw, 6.1rem);
   font-weight: 700;
-  line-height: .84;
-  letter-spacing: -.055em;
+  line-height: .88;
+  letter-spacing: -.05em;
   text-transform: uppercase;
 }
 
@@ -142,7 +142,7 @@
 }
 
 .engineer-profile__content h2 {
-  font-size: clamp(3.2rem, 5vw, 5.5rem);
+  font-size: clamp(2.4rem, 4vw, 4.2rem);
 }
 
 .engineer-details {
@@ -189,7 +189,7 @@
 .engineer-section-heading h2 {
   max-width: 980px;
   color: #fff;
-  font-size: clamp(3.2rem, 6vw, 6.5rem);
+  font-size: clamp(2.4rem, 4.6vw, 4.8rem);
 }
 
 .expertise-grid {
@@ -311,9 +311,9 @@
   z-index: 2;
   color: #fff;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(3.3rem, 7vw, 7.5rem);
+  font-size: clamp(2.65rem, 5.2vw, 5.25rem);
   font-weight: 700;
-  line-height: .92;
+  line-height: .94;
   letter-spacing: -.045em;
   text-transform: uppercase;
 }
@@ -341,7 +341,7 @@
 }
 
 .engineer-cta h2 {
-  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  font-size: clamp(2.75rem, 5.2vw, 5.25rem);
 }
 
 .engineer-cta__inner > p:not(.engineer-eyebrow) {
@@ -382,7 +382,7 @@
   .engineer-hero { height: 75svh; min-height: 680px; }
   .engineer-hero__image { background-position: 62% center; }
   .engineer-hero__overlay { background: rgba(17,17,17,.68); }
-  .engineer-hero h1 { font-size: clamp(3.3rem, 13vw, 5.5rem); }
+  .engineer-hero h1 { font-size: clamp(2.75rem, 10.5vw, 4.25rem); }
   .engineer-profile__grid { grid-template-columns: 1fr; }
   .engineer-profile__portrait { height: 520px; }
   .process-track { grid-template-columns: repeat(2, 1fr); }
@@ -392,7 +392,7 @@
 @media (max-width: 520px) {
   .engineer-hero { min-height: 650px; }
   .engineer-hero__content { padding-bottom: 3.5rem; }
-  .engineer-hero h1 { font-size: 3.15rem; }
+  .engineer-hero h1 { font-size: 2.6rem; }
   .engineer-profile__portrait { height: 430px; }
   .engineer-details div { grid-template-columns: 1fr; gap: .35rem; }
   .expertise-grid { grid-template-columns: 1fr; }
@@ -404,8 +404,8 @@
   .expertise-item:last-child { border-bottom: 0; }
   .process-track { grid-template-columns: 1fr; }
   .process-step { min-height: 160px; }
-  .engineer-quote__content { font-size: 3.15rem; }
-  .engineer-cta h2 { font-size: 3.35rem; }
+  .engineer-quote__content { font-size: 2.55rem; }
+  .engineer-cta h2 { font-size: 2.65rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -19,6 +19,20 @@ const quoteSchema = new mongoose.Schema(
       enum: ['New', 'In Progress', 'Completed'],
       default: 'New',
     },
+    notifications: {
+      email: {
+        status: { type: String, enum: ['pending', 'sent', 'failed', 'skipped'], default: 'pending' },
+        sentAt: { type: Date },
+        messageId: { type: String, default: '' },
+        error: { type: String, default: '' },
+      },
+      whatsapp: {
+        status: { type: String, enum: ['pending', 'sent', 'failed', 'skipped'], default: 'pending' },
+        sentAt: { type: Date },
+        messageId: { type: String, default: '' },
+        error: { type: String, default: '' },
+      },
+    },
   },
   { timestamps: { createdAt: 'createdDate', updatedAt: false } },
 )

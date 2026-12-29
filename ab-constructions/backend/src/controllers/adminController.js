@@ -1,5 +1,6 @@
 import Contact from '../models/Contact.js'
 import Quote from '../models/Quote.js'
+import { notifyEnquiry } from '../services/notificationService.js'
 
 function pagination(query, total, limit, page) {
   return { page, limit, total, pages: Math.ceil(total / limit) }
@@ -108,5 +109,23 @@ export async function deleteQuote(req, res, next) {
     res.json({ success: true, message: 'Quote request deleted.' })
   } catch (error) {
     next(error)
+  }
+}
+
+export async function retryNotification(req, res, next) {
+  try {
+    const { type, id } = req.params
+    if (!['contact', 'quote'].includes(type)) {
+      return res.status(400).json({ success: false, message: 'Type must be contact or quote.' })
+    }
+    const Model = type === 'quote' ? Quote : Contact
+    const record = await Model.findById(id)
+    if (!record) {
+      return res.status(404).json({ success: false, message: 'Enquiry not found.' })
+    }
+    const result = await notifyEnquiry({ type, record })
+    return res.json({ success: true, data: result })
+  } catch (error) {
+    return next(error)
   }
 }
