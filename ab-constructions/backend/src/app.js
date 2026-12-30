@@ -9,10 +9,41 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js'
 
 const app = express()
 
+const configuredOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((value) => value.trim().replace(/\/$/, ''))
+  .filter(Boolean)
+
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  'https://abconstruction-v7td.vercel.app',
+  ...configuredOrigins,
+])
+
+function isAllowedOrigin(origin) {
+  const normalized = origin.replace(/\/$/, '')
+  if (allowedOrigins.has(normalized)) return true
+
+  try {
+    const { protocol, hostname } = new URL(normalized)
+    return (
+      protocol === 'https:' &&
+      /^abconstruction-v7td-[a-z0-9-]+\.vercel\.app$/.test(hostname)
+    )
+  } catch {
+    return false
+  }
+}
+
 app.use(helmet())
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin(origin, callback) {
+      if (!origin || isAllowedOrigin(origin)) {
+        return callback(null, true)
+      }
+      return callback(new Error('Not allowed by CORS'))
+    },
     credentials: true,
   }),
 )
