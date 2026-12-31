@@ -1,23 +1,3 @@
-import nodemailer from 'nodemailer'
-
-let cachedTransporter = null
-let cachedKey = ''
-
-function getTransporter() {
-  const user = process.env.GMAIL_USER?.trim()
-  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '')
-  if (!user || !pass) return null
-
-  const key = `${user}:${pass.length}`
-  if (!cachedTransporter || cachedKey !== key) {
-    cachedTransporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: { user, pass },
-    })
-    cachedKey = key
-  }
-  return cachedTransporter
-}
 
 function escapeHtml(value = '') {
   return String(value)
@@ -102,22 +82,37 @@ function buildEmailText({ title, referenceId, rows, messageLabel, messageBody, s
     .filter(([, value]) => value)
     .map(([label, value]) => `${label}: ${value}`)
     .join('\n')
-  return `${title}\nReference ID: ${referenceId}\nSubmitted: ${formatDate(submittedAt)}\n\n${detailLines}\n\n${messageLabel}:\n${messageBody}`
+
+  return `${title}
+Reference ID: ${referenceId}
+Submitted: ${formatDate(submittedAt)}
+
+${detailLines}
+
+${messageLabel}:
+${messageBody}`
 }
 
 export async function sendEnquiryEmail({ type, record, referenceId }) {
-  const transporter = getTransporter()
-  const ownerEmail = (process.env.OWNER_EMAIL || process.env.GMAIL_USER || '').trim()
-  const fromEmail = process.env.GMAIL_USER?.trim()
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  const ownerEmail = (
+    process.env.OWNER_EMAIL || ''
+  ).trim()
 
-  if (!transporter || !ownerEmail || !fromEmail) {
+  // Resend testing sender. For production, use a verified domain.
+  const fromEmail = (
+    process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev'
+  ).trim()
+
+  if (!apiKey || !ownerEmail) {
     return {
       status: 'skipped',
-      error: 'Gmail notification not configured (set GMAIL_USER, GMAIL_APP_PASSWORD, and OWNER_EMAIL).',
+      error: 'Resend not configured. Set RESEND_API_KEY and OWNER_EMAIL.',
     }
   }
 
   const isQuote = type === 'quote'
+
   const projectLabel = isQuote
     ? record.projectType === 'Other' && record.otherProjectType
       ? `Other (${record.otherProjectType})`
@@ -130,30 +125,36 @@ export async function sendEnquiryEmail({ type, record, referenceId }) {
 
   const rows = isQuote
     ? [
-        ['Customer Name', record.customerName],
-        ['Email', record.email],
-        ['Phone', record.phone],
-        ['Alternate Phone', record.alternatePhone],
-        ['Project Type', projectLabel],
-        ['Project Location', record.projectLocation],
-        ['Site Area', record.siteArea],
-        ['Estimated Budget', record.estimatedBudget],
-        [
-          'Expected Start Date',
-          record.expectedStartDate ? new Date(record.expectedStartDate).toLocaleDateString('en-IN') : '',
-        ],
-        ['Additional Requirements', record.additionalRequirements],
-      ]
+      ['Customer Name', record.customerName],
+      ['Email', record.email],
+      ['Phone', record.phone],
+      ['Alternate Phone', record.alternatePhone],
+      ['Project Type', projectLabel],
+      ['Project Location', record.projectLocation],
+      ['Site Area', record.siteArea],
+      ['Estimated Budget', record.estimatedBudget],
+      [
+        'Expected Start Date',
+        record.expectedStartDate
+          ? new Date(record.expectedStartDate).toLocaleDateString('en-IN')
+          : '',
+      ],
+      ['Additional Requirements', record.additionalRequirements],
+    ]
     : [
-        ['Customer Name', record.name],
-        ['Email', record.email],
-        ['Phone', record.phone],
-        ['Subject', record.subject],
-      ]
+      ['Customer Name', record.name],
+      ['Email', record.email],
+      ['Phone', record.phone],
+      ['Subject', record.subject],
+    ]
 
   const payload = {
-    title: isQuote ? 'New Quote Request Received' : 'New Contact Enquiry Received',
-    badge: isQuote ? 'AB CONSTRUCTIONS • QUOTE REQUEST' : 'AB CONSTRUCTIONS • CONTACT ENQUIRY',
+    title: isQuote
+      ? 'New Quote Request Received'
+      : 'New Contact Enquiry Received',
+    badge: isQuote
+      ? 'AB CONSTRUCTIONS • QUOTE REQUEST'
+      : 'AB CONSTRUCTIONS • CONTACT ENQUIRY',
     referenceId,
     rows,
     messageLabel: isQuote ? 'Project Description' : 'Customer Message',
@@ -162,25 +163,43 @@ export async function sendEnquiryEmail({ type, record, referenceId }) {
   }
 
   try {
-    const info = await transporter.sendMail({
-      from: `"AB Constructions Website" <${fromEmail}>`,
-      to: ownerEmail,
-      replyTo: record.email,
-      subject,
-      text: buildEmailText(payload),
-      html: buildEmailHtml(payload),
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: `AB Constructions Website <${fromEmail}>`,
+        to: [ownerEmail],
+        reply_to: record.email,
+        subject,
+        text: buildEmailText(payload),
+        html: buildEmailHtml(payload),
+      }),
     })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+      return {
+        status: 'failed',
+        error: result.message || result.name || `Resend API error: ${response.status}`,
+      }
+    }
 
     return {
       status: 'sent',
       sentAt: new Date(),
-      messageId: info.messageId || '',
+      messageId: result.id || '',
       error: '',
     }
   } catch (error) {
     return {
       status: 'failed',
-      error: error instanceof Error ? error.message : 'Failed to send Gmail notification.',
+      error: error instanceof Error
+        ? error.message
+        : 'Failed to send Resend notification.',
     }
   }
 }
